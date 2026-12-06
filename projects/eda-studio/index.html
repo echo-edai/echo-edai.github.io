@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111412" />
+    <meta
+      name="description"
+      content="EDA Studio：macOS 后台驻守双架构 EDA 工作站。支持 ARM64 原生 + x86_64 双机桌面切换、终端无感直通、实验室内部积分资源配额与 AI 自助排障。"
+    />
+    <title>EDA Studio · macOS 双架构 EDA 工作站</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/portal.css" />
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="main" class="studio-page">
+      <a class="studio-back" href="/#explore">← 返回 echo / lab 门户</a>
+
+      <section class="studio-hero" aria-labelledby="studio-title">
+        <div class="studio-hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> EDA STUDIO · MACOS WORKSTATION v0.1.0</p>
+          <h1 id="studio-title">在 Mac 上无感运行<br /><span class="accent">双架构 EDA 全栈。</span></h1>
+          <p class="studio-lead">
+            面向科研与工程实践的 macOS 后台驻守工作站。内置 OrbStack 预检、ARM64 原生 + x86_64 Rosetta 双机并行与 noVNC 波形桌面热切，在宿主 Terminal 直接输入 <code>vcs</code> / <code>verdi</code> / <code>dc_shell</code> 即用。
+          </p>
+          <div class="studio-cta-row">
+            <a class="studio-btn studio-btn-primary" href="#quotas">查看实验室积分配额 ↓</a>
+            <a class="studio-btn" href="#self-service">自助排障与工单机制</a>
+            <a
+              class="studio-btn"
+              href="https://github.com/echo-edai/eda-studio/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >提交改进建议 (GitHub Issues) ↗</a
+            >
+          </div>
+        </div>
+        <div class="studio-hero-visual">
+          <img
+            src="assets/eda-studio-hero.svg"
+            alt="EDA Studio 双架构虚拟机与 macOS 终端直通架构图"
+            width="1280"
+            height="720"
+          />
+        </div>
+      </section>
+
+      <div class="studio-banner" role="note">
+        <div>
+          <strong>重要原则：软件本体 100% 免费，动手能力强可 0 积分使用（非金钱交易）</strong>
+          <p>
+            EDA Studio 桌面程序与容器编排脚本完全免费开放。我们不销售任何软件版权——实验室积分仅用于内部打包网盘数据配额与有限人工支持的时间分配，不涉及金钱。若你已备齐自有安装包或习惯自主排查环境，无需花费任何积分即可完整使用全部功能。
+          </p>
+        </div>
+        <a class="studio-btn" href="#workflow">查看 0 积分自助接入流程 →</a>
+      </div>
+
+      <section id="quotas" class="studio-section" aria-labelledby="quotas-title">
+        <div class="studio-section-head">
+          <div>
+            <p class="eyebrow">01 / LAB RESOURCE QUOTAS (POINTS ONLY)</p>
+            <h2 id="quotas-title">实验室内部积分资源配额<span class="accent">.</span></h2>
+          </div>
+          <p>仅用于实验室打包百度网盘下载包配额分配，应用内扫实验室内部二维码核验后下发</p>
+        </div>
+
+        <div class="studio-grid-3">
+          <article class="studio-card">
+            <div class="studio-card-top">
+              <h3>Lite 资源档</h3>
+              <span class="studio-badge">基础仿真</span>
+            </div>
+            <div class="studio-points">30<small>积分</small></div>
+            <p>面向日常 RTL 仿真与波形查看的基础配置，轻量占用外置磁盘空间。</p>
+            <ul class="studio-list">
+              <li>x86_64 兼容版 VCS</li>
+              <li>x86_64 兼容版 Verdi</li>
+              <li>基础 SHA256 校验与演示工程</li>
+            </ul>
+          </article>
+
+          <article class="studio-card featured">
+            <div class="studio-card-top">
+              <h3>Pro 资源档</h3>
+              <span class="studio-badge accent">推荐 · 主力</span>
+            </div>
+            <div class="studio-points">100<small>积分</small></div>
+            <p>兼顾 Apple Silicon 原生极速仿真与 x86_64 逻辑综合的实验室主力方案。</p>
+            <ul class="studio-list">
+              <li>ARM64 原生 VCS（alma9-arm）</li>
+              <li>ARM64 原生 Verdi 波形调试</li>
+              <li>x86_64 Design Compiler (DC)</li>
+              <li>SAED 14nm 教学 PDK 工艺库</li>
+            </ul>
+          </article>
+
+          <article class="studio-card">
+            <div class="studio-card-top">
+              <h3>Max 全量档</h3>
+              <span class="studio-badge">全栈含后端</span>
+            </div>
+            <div class="studio-points">120<small>积分</small></div>
+            <p>覆盖前端仿真、逻辑综合与数字后端物理实现的完整科研包。</p>
+            <ul class="studio-list">
+              <li>完整包含 Pro 档全部工具</li>
+              <li>Cadence DDI 数字后端全套套件</li>
+              <li>双架构共享 /home/astra 与 PDK</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="calc-panel" aria-labelledby="calc-title">
+          <div>
+            <h3 id="calc-title" style="margin: 0 0 6px; font-size: 16px">按需单独选配计算器</h3>
+            <p style="margin: 0 0 16px; font-size: 12.5px; color: var(--muted)">
+              支持在桌面应用内按单模块自由勾选兑换，无需整包获取：
+            </p>
+            <div class="calc-options">
+              <label class="calc-item">
+                <span style="color: var(--text); font-family: var(--sans)"
+                  ><input type="checkbox" value="arm_vcs" data-module-points="40" data-module-label="ARM VCS" />ARM64 VCS</span
+                >
+                <span>40 积分</span>
+              </label>
+              <label class="calc-item">
+                <span style="color: var(--text); font-family: var(--sans)"
+                  ><input type="checkbox" value="arm_verdi" data-module-points="40" data-module-label="ARM Verdi" />ARM64 Verdi</span
+                >
+                <span>40 积分</span>
+              </label>
+              <label class="calc-item">
+                <span style="color: var(--text); font-family: var(--sans)"
+                  ><input type="checkbox" value="ddi_suite" data-module-points="30" data-module-label="Cadence DDI" />Cadence DDI 套件</span
+                >
+                <span>30 积分</span>
+              </label>
+              <label class="calc-item">
+                <span style="color: var(--text); font-family: var(--sans)"
+                  ><input type="checkbox" value="x86_vcs" data-module-points="20" data-module-label="x86 VCS" />x86_64 VCS</span
+                >
+                <span>20 积分</span>
+              </label>
+              <label class="calc-item">
+                <span style="color: var(--text); font-family: var(--sans)"
+                  ><input type="checkbox" value="x86_verdi" data-module-points="20" data-module-label="x86 Verdi" />x86_64 Verdi</span
+                >
+                <span>20 积分</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div style="font: 11px var(--mono); color: var(--muted)">ESTIMATED QUOTA</div>
+            <div class="studio-points"><span id="calc-total-points">0</span><small>积分</small></div>
+            <div id="calc-selected-list" style="font-size: 12.5px; color: var(--text)">未选择任何单模块</div>
+            <p id="calc-hint" class="calc-summary-hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="studio-section" aria-labelledby="workflow-title">
+        <div class="studio-section-head">
+          <div>
+            <p class="eyebrow">02 / INTERNAL VERIFICATION FLOW</p>
+            <h2 id="workflow-title">内置核验与全自动部署流程<span class="accent">.</span></h2>
+          </div>
+          <p>内部测试期支持自定义上传实验室二维码与核验服务器接入</p>
+        </div>
+
+        <div class="studio-steps">
+          <div class="studio-step">
+            <span>STEP 01</span>
+            <h3>环境预检与免配置安装</h3>
+            <p>
+              打开 EDA Studio 自动检查 OrbStack、Docker、Rosetta 与磁盘容量；若缺失运行环境可直接一键引导安装，无需命令行手工折腾。
+            </p>
+          </div>
+          <div class="studio-step">
+            <span>STEP 02</span>
+            <h3>扫描实验室二维码核验</h3>
+            <p>
+              在应用内「积分与资源包」生成核验单并扫实验室内部二维码；后端收到成功核验信号后，自动解锁并填入百度网盘分享链接与提取码。
+            </p>
+          </div>
+          <div class="studio-step">
+            <span>STEP 03</span>
+            <h3>流式解压与桌面终端直通</h3>
+            <p>
+              支持断点下载与纯 Rust 流式分卷解压，自动创建 APFS 区分大小写镜像；在应用内嵌 noVNC 查看波形，或直接在 macOS 终端运行命令。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="self-service" class="studio-section" aria-labelledby="support-title">
+        <div class="studio-section-head">
+          <div>
+            <p class="eyebrow">03 / AI SELF-SERVICE &amp; LAB SUPPORT</p>
+            <h2 id="support-title">自助优先 · AI 配置助手与人工工单<span class="accent">.</span></h2>
+          </div>
+          <p>优先通过内置 AI 助手与诊断快照自主解决，节约管理员与自己的时间</p>
+        </div>
+
+        <div class="studio-grid-2">
+          <article class="studio-card">
+            <div class="studio-card-top">
+              <h3>内置 AI 配置助手 &amp; GitHub Issues</h3>
+              <span class="studio-badge accent">0 积分 · 推荐首选</span>
+            </div>
+            <p>
+              客户端自动采集预检状态、双机挂载情况与最近日志生成脱敏诊断快照，内置确定性排障规则并支持接入 OpenAI 兼容模型实时答疑；功能改进与界面优化建议可直接通过私有测试仓库 GitHub Issues 提交。
+            </p>
+            <ul class="studio-list">
+              <li>一键生成带环境上下文的完整排障提示词</li>
+              <li>自动化识别 OrbStack / Rosetta / noVNC / PATH 常见问题</li>
+              <li>客户端内置版本更新检测，后续可一键下载覆盖升级</li>
+            </ul>
+          </article>
+
+          <article class="studio-card">
+            <div class="studio-card-top">
+              <h3>实验室人工技术支持工单</h3>
+              <span class="studio-badge">积分按需 · 非金钱</span>
+            </div>
+            <p>
+              仅当问题紧急且自助排查无果时提交人工工单，减少无效沟通成本：
+            </p>
+            <ul class="studio-list">
+              <li><strong>单次技术支持（30 积分）</strong>：必须填写完整技术问题描述与报错日志，系统自动附带诊断快照，<strong>不保证能够完全解决问题</strong>。</li>
+              <li><strong>全量技术支持（100 积分）</strong>：仅建议紧急且重要的问题使用，全程跟进定位；<strong>若支持不到位可申请退还积分</strong>。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "published_at": "2026-12-06",
+  "notes": "EDA Studio v0.1.0 实验室内部测试版：支持 OrbStack 双架构 VM、无感 CLI 垫片、实验室积分资源核验、AI 自助诊断助手与内建更新检查。",
+  "download_url": "https://echo-edai.github.io/projects/eda-studio/",
+  "asset_name": "EDA-Studio-0.1.0-macOS.dmg"
+}

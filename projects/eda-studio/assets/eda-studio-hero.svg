@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2d3b26" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#c2f970" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#22301b" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#111412" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="#131813"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Window Frame -->
+  <rect x="92" y="76" width="1096" height="568" rx="16" fill="#171d16" stroke="#374630" stroke-width="1.5"/>
+  <line x1="92" y1="126" x2="1188" y2="126" stroke="#2c3726" stroke-width="1"/>
+  <circle cx="124" cy="101" r="6" fill="#46553e"/>
+  <circle cx="144" cy="101" r="6" fill="#46553e"/>
+  <circle cx="164" cy="101" r="6" fill="#46553e"/>
+  <text x="640" y="106" text-anchor="middle" fill="#a8b49d" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">EDA STUDIO · APPLE SILICON DUAL-ARCHITECTURE WORKSTATION</text>
+
+  <!-- Sidebar Strip -->
+  <rect x="93" y="127" width="218" height="516" fill="#141a13"/>
+  <line x1="311" y1="127" x2="311" y2="643" stroke="#2c3726" stroke-width="1"/>
+  <rect x="116" y="156" width="172" height="36" rx="8" fill="#212b1c" stroke="#4c643e"/>
+  <circle cx="136" cy="174" r="4" fill="#c2f970"/>
+  <text x="150" y="179" fill="#eef3e8" font-family="sans-serif" font-size="13" font-weight="600">ARM64 + x86_64</text>
+  <rect x="116" y="208" width="172" height="30" rx="6" fill="#1b2219"/>
+  <text x="134" y="228" fill="#9fb090" font-family="sans-serif" font-size="12">双桌面热切换 (noVNC)</text>
+  <rect x="116" y="248" width="172" height="30" rx="6" fill="#1b2219"/>
+  <text x="134" y="268" fill="#9fb090" font-family="sans-serif" font-size="12">终端直通 (vcs / verdi)</text>
+  <rect x="116" y="288" width="172" height="30" rx="6" fill="#1b2219"/>
+  <text x="134" y="308" fill="#9fb090" font-family="sans-serif" font-size="12">APFS 大小写敏感卷</text>
+  <rect x="116" y="328" width="172" height="30" rx="6" fill="#1b2219"/>
+  <text x="134" y="348" fill="#9fb090" font-family="sans-serif" font-size="12">AI 配置诊断与工单</text>
+
+  <!-- Dual VM Architecture Nodes -->
+  <rect x="352" y="162" width="380" height="214" rx="12" fill="#192117" stroke="#536b44" stroke-width="1.2"/>
+  <circle cx="380" cy="192" r="5" fill="#c2f970"/>
+  <text x="396" y="197" fill="#c2f970" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1">ARM64 NATIVE · alma9-arm</text>
+  <text x="380" y="232" fill="#eef3e8" font-family="sans-serif" font-size="20" font-weight="600">VCS / Verdi 原生内核</text>
+  <text x="380" y="260" fill="#a2af99" font-family="sans-serif" font-size="13">Apple Silicon 原生运行 · 零转译损耗</text>
+  <rect x="380" y="294" width="146" height="32" rx="6" fill="#23301d" stroke="#4a633b"/>
+  <text x="453" y="315" text-anchor="middle" fill="#d9f99d" font-family="ui-monospace, monospace" font-size="12">noVNC :6081</text>
+  <rect x="542" y="294" width="160" height="32" rx="6" fill="#23301d" stroke="#4a633b"/>
+  <text x="622" y="315" text-anchor="middle" fill="#d9f99d" font-family="ui-monospace, monospace" font-size="12">/home/astra · /eda</text>
+
+  <rect x="764" y="162" width="384" height="214" rx="12" fill="#192117" stroke="#45563b" stroke-width="1.2"/>
+  <circle cx="792" cy="192" r="5" fill="#c2f970"/>
+  <text x="808" y="197" fill="#c2f970" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1">X86_64 ROSETTA · alma9</text>
+  <text x="792" y="232" fill="#eef3e8" font-family="sans-serif" font-size="20" font-weight="600">DC / Innovus / Vivado</text>
+  <text x="792" y="260" fill="#a2af99" font-family="sans-serif" font-size="13">综合与后端数字实现全栈兼容</text>
+  <rect x="792" y="294" width="146" height="32" rx="6" fill="#23301d" stroke="#4a633b"/>
+  <text x="865" y="315" text-anchor="middle" fill="#d9f99d" font-family="ui-monospace, monospace" font-size="12">noVNC :6080</text>
+  <rect x="954" y="294" width="164" height="32" rx="6" fill="#23301d" stroke="#4a633b"/>
+  <text x="1036" y="315" text-anchor="middle" fill="#d9f99d" font-family="ui-monospace, monospace" font-size="12">mac-lock-guard</text>
+
+  <!-- Host Terminal Strip -->
+  <rect x="352" y="408" width="796" height="196" rx="12" fill="#101410" stroke="#33402c" stroke-width="1.2"/>
+  <text x="380" y="440" fill="#89997c" font-family="ui-monospace, monospace" font-size="12">$ macOS Terminal — Seamless CLI Shims (~/.eda-studio/bin)</text>
+  <line x1="352" y1="456" x2="1148" y2="456" stroke="#252e20" stroke-width="1"/>
+  <text x="380" y="492" fill="#c2f970" font-family="ui-monospace, monospace" font-size="15">$ vcs -full64 -sverilog rtl/top.sv tb/top_tb.sv</text>
+  <text x="380" y="524" fill="#9fb090" font-family="ui-monospace, monospace" font-size="13">[eda-shim] auto-route arm64 (alma9-arm) -&gt; /home/astra/work ...</text>
+  <text x="380" y="556" fill="#c2f970" font-family="ui-monospace, monospace" font-size="15">$ verdi -ssf sim/wave.fsdb &amp;</text>
+  <text x="380" y="584" fill="#9fb090" font-family="ui-monospace, monospace" font-size="13">[eda-shim] focus desktop tab arm64 (:6081) -&gt; waveform ready.</text>
+</svg>

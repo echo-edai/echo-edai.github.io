@@ -44,9 +44,12 @@ def sidebar(data, current="home"):
             ("about", "关于我", ""),
         ]
     )
-    learning, notes = [], []
+    learning, notes, tools = [], [], []
     for project in data["projects"]:
-        if project["href"].startswith("projects/"):
+        if project.get("standalone"):
+            label = project.get("shortTitle", project["title"])
+            tools.append(link("/" + project["href"], label, "E", project["id"], project=True))
+        elif project["href"].startswith("projects/"):
             label = project.get("shortTitle", project["title"])
             initial = {"gemmini": "G", "coral-npu": "C", "opentpu-interactive": "O"}.get(
                 project["id"], label[0].upper()
@@ -70,9 +73,14 @@ def sidebar(data, current="home"):
             )
         elif project["href"].startswith("notes/"):
             notes.append(link("/" + project["href"], project["title"], "note", project["id"]))
+    tools_group = (
+        f'<div class="sidebar-group"><p class="sidebar-label">LAB TOOLS / 实验室工具</p><nav class="sidebar-nav" aria-label="实验室工具">{"".join(tools)}</nav></div>'
+        if tools
+        else ""
+    )
     return f"""<aside id="portal-sidebar" class="portal-sidebar" aria-label="门户侧边栏">
 <div class="sidebar-heading"><a href="/" class="brand" aria-label="echo lab 首页"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h19l-4 5H5zm0 8h14l-4 5H5zm0 8h9l-4 5H5z"/></svg><span>echo<span class="brand-divider">/</span>lab<span class="brand-dot">.</span></span></a><button class="sidebar-close" aria-label="关闭侧边栏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-<div class="sidebar-workspace"><p class="sidebar-label">WORKSPACE / 我的空间</p><nav class="sidebar-nav" aria-label="空间导航">{overview}</nav></div><div class="sidebar-scroll"><div class="sidebar-group"><p class="sidebar-label">LEARNING SPACES / 交互学习</p><nav class="sidebar-nav" aria-label="交互教材">{"".join(learning)}</nav></div><div class="sidebar-group"><p class="sidebar-label">NOTES & RESEARCH / 阅读与研究</p><nav class="sidebar-nav" aria-label="笔记与研究">{"".join(notes)}</nav></div></div>
+<div class="sidebar-workspace"><p class="sidebar-label">WORKSPACE / 我的空间</p><nav class="sidebar-nav" aria-label="空间导航">{overview}</nav></div><div class="sidebar-scroll">{tools_group}<div class="sidebar-group"><p class="sidebar-label">LEARNING SPACES / 交互学习</p><nav class="sidebar-nav" aria-label="交互教材">{"".join(learning)}</nav></div><div class="sidebar-group"><p class="sidebar-label">NOTES & RESEARCH / 阅读与研究</p><nav class="sidebar-nav" aria-label="笔记与研究">{"".join(notes)}</nav></div></div>
 <div class="sidebar-foot"><button class="sidebar-collapse-control" aria-label="收起侧边栏" aria-expanded="true" aria-controls="portal-sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg><span class="collapse-label">收起侧边栏</span></button><a href="/#about" class="sidebar-profile" aria-label="了解 echo"><span class="profile-avatar" aria-hidden="true">e.</span><span class="profile-copy"><strong>echo</strong><small>LEARN · BUILD · SHARE</small></span></a><p class="sidebar-status"><span class="live-dot"></span>这个空间，持续生长中</p></div></aside>
 <button id="portal-backdrop" class="portal-backdrop" hidden aria-label="关闭侧边栏遮罩" tabindex="-1"></button>
 <noscript><style>@media(max-width:960px){{.portal-sidebar{{position:static;transform:none;width:auto;max-height:none}}.portal-shell{{margin-left:0}}.portal-menu-button,.sidebar-close{{display:none}}}}</style></noscript>"""
@@ -84,7 +92,11 @@ def topbar(title="空间概览"):
 
 def home(data):
     projects = data["projects"]
-    interactive = [project for project in projects if project["href"].startswith("projects/")]
+    interactive = [
+        project
+        for project in projects
+        if project["href"].startswith("projects/") and not project.get("standalone")
+    ]
     stats = [
         (len(interactive), "交互学习空间", "INTERACTIVE GUIDES"),
         (
@@ -125,9 +137,9 @@ def footer():
     return """<footer class="footer wrap"><a href="/" class="footer-brand">echo / lab.</a><span>© <span data-year>2026</span> echo · 保持好奇，持续构建。</span><a href="https://github.com/echo-edai/echo-edai.github.io" target="_blank" rel="noopener noreferrer">这个空间的源码 ↗</a><a class="back-top" href="#main" aria-label="回到顶部">↑</a></footer>"""
 
 
-def document(title, description, url, body, data, current="", article=False):
+def document(title, description, url, body, data, current="", article=False, extra_head=""):
     return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111412"><meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="{"article" if article else "website"}"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=unified-1"><link rel="stylesheet" href="/assets/portal.css?v=unified-1"><link rel="stylesheet" href="/assets/theme.css?v=unified-1"><script src="/assets/app.js?v=unified-1" type="module"></script><title>{escape(title)} · echo / lab</title></head><body class="portal">{'<div class="reading-progress" aria-hidden="true"></div>' if article else ""}<a class="skip-link" href="#main">跳到主要内容</a>{sidebar(data, current)}<div class="portal-shell">{topbar(title)}{body}{footer()}</div></body></html>'''
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111412"><meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="{"article" if article else "website"}"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=unified-1"><link rel="stylesheet" href="/assets/portal.css?v=unified-1"><link rel="stylesheet" href="/assets/theme.css?v=unified-1"><script src="/assets/app.js?v=unified-1" type="module"></script>{extra_head}<title>{escape(title)} · echo / lab</title></head><body class="portal">{'<div class="reading-progress" aria-hidden="true"></div>' if article else ""}<a class="skip-link" href="#main">跳到主要内容</a>{sidebar(data, current)}<div class="portal-shell">{topbar(title)}{body}{footer()}</div></body></html>'''
 
 
 class Links(HTMLParser):
@@ -186,7 +198,7 @@ def course_catalog(data):
     chapter_sets = json.loads(result.stdout)
     catalog = {}
     for item in data["projects"]:
-        if not item["href"].startswith("projects/"):
+        if not item["href"].startswith("projects/") or item.get("standalone"):
             continue
         name = Path(item["href"]).name
         parser = CourseNavigation()
@@ -241,6 +253,27 @@ def darken_light_styles(source):
     )
 
 
+def integrate_standalone(item, data):
+    path = OUT / item["href"] / "index.html"
+    source = path.read_text()
+    main_match = re.search(r"<main\b[^>]*>[\s\S]*</main>", source, re.I)
+    if not main_match:
+        raise ValueError(f"Standalone page has no <main>: {item['href']}")
+    extra_head = f'<link rel="stylesheet" href="/{item["href"]}style.css?v=unified-1"><script type="module" src="/{item["href"]}app.js?v=unified-1"></script>'
+    path.write_text(
+        document(
+            item["title"],
+            item["description"],
+            data["url"] + "/" + item["href"],
+            main_match.group(0),
+            data,
+            current=item["id"],
+            article=False,
+            extra_head=extra_head,
+        )
+    )
+
+
 def integrate_course(item, data):
     path = OUT / item["href"] / "index.html"
     source = path.read_text()
@@ -272,6 +305,7 @@ def validate_links(data):
         for project in data["projects"]:
             if (
                 project["href"].startswith("projects/")
+                and not project.get("standalone")
                 and file == OUT / project["href"] / "index.html"
             ):
                 parser.ids.update(
@@ -318,7 +352,7 @@ def main():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["id"]) or item["id"] in seen:
             raise ValueError("Project IDs must be unique lowercase slugs")
         seen.add(item["id"])
-        if item["category"] not in {"learning", "research"}:
+        if item["category"] not in {"learning", "research", "tools"}:
             raise ValueError(f"Unknown category: {item['category']}")
         if item.get("image"):
             picture = (ROOT / item["image"]).resolve()
@@ -336,7 +370,9 @@ def main():
             shutil.copytree(source, OUT / name)
     (OUT / "index.html").write_text(home(data))
     for item in projects:
-        if item["href"].startswith("projects/"):
+        if item.get("standalone"):
+            integrate_standalone(item, data)
+        elif item["href"].startswith("projects/"):
             integrate_course(item, data)
     paths = ["/"]
     for item in projects:

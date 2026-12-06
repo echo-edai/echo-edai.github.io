@@ -170,15 +170,17 @@ if (grid) {
     });
     if (!response.ok) throw new Error(`Content unavailable: ${response.status}`);
     const data = await response.json();
-    const availableFilters = new Set(['all', 'interactive', 'notes', 'research']);
+    const availableFilters = new Set(['all', 'tools', 'interactive', 'notes', 'research']);
     const savedFilter = new URLSearchParams(location.search).get('type');
     let filter = availableFilters.has(savedFilter) ? savedFilter : 'all';
     const kind = (project) =>
-      project.category === 'research'
-        ? 'research'
-        : project.href.startsWith('projects/')
-          ? 'interactive'
-          : 'notes';
+      project.category === 'tools'
+        ? 'tools'
+        : project.category === 'research'
+          ? 'research'
+          : project.href.startsWith('projects/')
+            ? 'interactive'
+            : 'notes';
     const buildCard = (project, index) => {
       const card = document.createElement('a');
       card.href = project.href;

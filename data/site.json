@@ -3,6 +3,24 @@
   "url": "https://echo-edai.github.io",
   "projects": [
     {
+      "id": "eda-studio",
+      "shortTitle": "EDA Studio",
+      "category": "tools",
+      "categoryLabel": "实验室工具",
+      "format": "macOS 后台双机工作站 · 0 积分免费",
+      "featured": true,
+      "standalone": true,
+      "title": "EDA Studio：macOS 双架构 EDA 桌面工作站",
+      "description": "面向科研与工程实践的开源免费编排器。支持 ARM64 原生 + x86_64 双机 noVNC 切换、宿主机终端无感直通、实验室内部积分资源配额与 AI 自助排障。",
+      "tags": ["macOS", "OrbStack", "ARM64 × x86_64", "Lab Points"],
+      "href": "projects/eda-studio/",
+      "date": "2026-12-06",
+      "image": "projects/eda-studio/assets/eda-studio-hero.svg",
+      "imageAlt": "EDA Studio 双架构虚拟机与 macOS 终端直通架构图",
+      "imageCaption": "OPEN RUNNER · LAB RESOURCE QUOTAS",
+      "artLabel": "EDA STUDIO / MACOS WORKSTATION"
+    },
+    {
       "id": "naplespu-interactive",
       "shortTitle": "NaplesPU",
       "category": "learning",
@@ -142,6 +160,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-06",
+      "title": "发布 EDA Studio v0.1.0：macOS 双架构 EDA 工作站与实验室积分门户",
+      "description": "软件本体与自动化脚本 100% 免费（0 积分可用）；新增实验室内部积分资源配额核验、AI 自助配置助手、GitHub Issues 建议与内建在线更新。",
+      "type": "TOOL / 实验室工具",
+      "href": "projects/eda-studio/"
+    },
     {
       "date": "2026-11-02",
       "title": "把NaplesPU整合为可交互的微架构教材",

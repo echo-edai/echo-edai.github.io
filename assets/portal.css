@@ -412,6 +412,45 @@ html:has(body.portal) {
   padding-top: 65px;
   scroll-margin-top: 83px;
 }
+.spotlight-band {
+  margin-top: 38px;
+  padding: 28px 32px;
+  border-radius: 8px;
+  border: 1px solid #3c4c34;
+  background: linear-gradient(135deg, #182016 0%, #141913 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 36px;
+}
+.spotlight-copy {
+  max-width: 68ch;
+}
+.spotlight-copy .eyebrow {
+  margin-bottom: 10px;
+}
+.spotlight-copy h2 {
+  font-size: clamp(20px, 2.2vw, 27px);
+  letter-spacing: -0.5px;
+  margin: 0 0 10px;
+}
+.spotlight-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.spotlight-copy strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
 .portal:not(.portal-reader) .section-title {
   margin-bottom: 25px;
   gap: 20px;
